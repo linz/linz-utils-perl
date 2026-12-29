@@ -245,7 +245,7 @@ sub get
 sub keys
 {
     my($self) = @_;
-    my @keys =  grep { ~ /^_/ } CORE::keys %$self;
+    my @keys =  grep { ! /^_/ } CORE::keys %$self;
     return wantarray ? @keys : \@keys;
 }
 

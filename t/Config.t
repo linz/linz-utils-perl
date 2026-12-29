@@ -137,4 +137,15 @@ $cfg->reload( { _configextra=>'extra', _casesensitive=>0 } );
 is($cfg->K4, 'k4 extra', 'K4 from extra config (case-insensitive, reload)');
 }
 
-done_testing(59);
+# Test keys()
+#
+# keys() must return the configuration items but none of the reserved
+# _-prefixed internal keys.  This used to be broken: the filter read
+# "grep { ~ /^_/ }" with the bitwise-complement operator ~, which is
+# truthy in both branches, so every reserved key leaked into the result.
+
+$cfg = new LINZ::Config;
+ok( ( grep { $_ eq 'k1' } $cfg->keys ), 'keys() returns configuration items (k1)' );
+is_deeply( [ grep { /^_/ } $cfg->keys ], [], 'keys() returns no reserved items' );
+
+done_testing(61);
